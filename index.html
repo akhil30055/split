@@ -43,7 +43,6 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--ac)}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1f2630;color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:88vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 .note{background:rgba(242,184,75,.18);color:#9a6a12;border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .steps{padding-left:18px;margin:8px 0}.steps li{margin:6px 0}
-.qrbox{background:#fff;border-radius:18px;padding:14px;margin:12px auto;width:min(78vw,300px);color:#333;text-align:center}.qrbox svg{width:100%;height:auto;display:block}
 .grp{cursor:pointer}.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;background:var(--inp);color:var(--mu);margin:2px 4px 0 0}
 </style><style>
 /* Styles for the starter page. They only apply to its own classes. */
@@ -56,7 +55,7 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--ac)}
   background: #f5f2ed;
   color: #1b1817;
 }
- 
+
 .hello-card {
   max-width: 28rem;
   margin: 1.5rem;
@@ -65,12 +64,12 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--ac)}
   background: #fff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
- 
+
 .hello-card h1 {
   margin-top: 0;
   color: #c2560c;
 }
- 
+
 .hello-card button {
   padding: 0.6rem 1.2rem;
   border: 0;
@@ -81,7 +80,7 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--ac)}
   font-weight: 600;
   cursor: pointer;
 }
- 
+
 </style>
 </head><body>
 <div class="wrap" id="app"></div>
@@ -138,9 +137,9 @@ function upiQ(g,to,amt,note){const m=g.members[to];if(!m||!m.upi)return null;ret
 function upiLink(g,to,amt,note){const q=upiQ(g,to,amt,note);return q?"upi://pay?"+q:null}
 /* A website cannot see which apps are installed, so we list the common UPI apps and open the one you tap. */
 const IS_AND=/android/i.test(navigator.userAgent),IS_IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
-const UPI_APPS=[{n:"Google Pay",pk:"com.google.android.apps.nbu.paisa.user",ios:"tez://upi/pay"},{n:"PhonePe",pk:"com.phonepe.app",ios:"phonepe://pay"},{n:"Paytm",pk:"net.one97.paytm",ios:"paytmmp://pay"},{n:"BHIM",pk:"in.org.npci.upiapp",ios:"bhim://upi/pay"},{n:"Amazon Pay",pk:"in.amazon.mShop.android.shopping",ios:null},{n:"CRED",pk:"com.dreamplug.androidapp",ios:"credpay://upi/pay"},{n:"slice",pk:"indwin.c3.shareapp",ios:"slice-upi://upi/pay"},{n:"Navi",pk:"com.naviapp",ios:"navi://upi/pay"},{n:"super.money",pk:"money.super.payments",ios:"super://upi/pay"},{n:"MobiKwik",pk:"com.mobikwik_new",ios:"mobikwik://upi/pay"},{n:"Jupiter",pk:"money.jupiter",ios:"jupiter://upi/pay"},{n:"FamPay",pk:"com.fampay.in",ios:null},{n:"Airtel Thanks",pk:"com.myairtelapp",ios:null}];
+const UPI_APPS=[{n:"Google Pay",pk:"com.google.android.apps.nbu.paisa.user",ios:"gpay://upi/pay"},{n:"PhonePe",pk:"com.phonepe.app",ios:"phonepe://pay"},{n:"Paytm",pk:"net.one97.paytm",ios:"paytmmp://pay"},{n:"BHIM",pk:"in.org.npci.upiapp",ios:null},{n:"Amazon Pay",pk:"in.amazon.mShop.android.shopping",ios:null},{n:"CRED",pk:"com.dreamplug.androidapp",ios:"credpay://upi/pay"}];
 function appLink(a,q){if(IS_AND)return"intent://pay?"+q+"#Intent;scheme=upi;package="+a.pk+";S.browser_fallback_url="+encodeURIComponent("https://play.google.com/store/apps/details?id="+a.pk)+";end";return a.ios+"?"+q}
-function appBtns(f,t,sid){const l=UPI_APPS.map((a,i)=>[a,i]).filter(([a])=>IS_AND||(IS_IOS&&a.ios));return`${l.length?`<div class="lb">Pay with</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${l.map(([a,i])=>`<button class="btn" onclick="A.upi('${f}','${t}',${i})">${a.n}</button>`).join("")}</div><button class="btn w" onclick="A.upi('${f}','${t}',-1)">Other app (phone’s default)</button>`:""}<div class="lb">Any other UPI app</div><div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="flex:1" onclick="A.qr('${f}','${t}','${sid}')">Show QR code</button><button class="btn" style="flex:1" onclick="A.copyUpi('${t}')">Copy UPI ID</button></div>`}
+function appBtns(f,t){const l=UPI_APPS.map((a,i)=>[a,i]).filter(([a])=>IS_AND||(IS_IOS&&a.ios));return`<div class="lb">Pay with</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">${l.map(([a,i])=>`<button class="btn" onclick="A.upi('${f}','${t}',${i})">${a.n}</button>`).join("")}</div><button class="btn w" onclick="A.upi('${f}','${t}',-1)">Other UPI app…</button><button class="btn w" onclick="A.copyUpi('${t}')">Copy UPI ID</button>`}
 /* ---------- live notifications from other people ---------- */
 function noteExp(g,list){const d=DATA[g.id],prev=new Set(d.exp.map(x=>x.id));if(SEEN[g.id+"e"]){list.filter(x=>!prev.has(x.id)&&x.uid!==DB.uid).forEach(x=>toast(`${mn(g,x.by)} added “${x.title}” · ${rs(x.amt)} in ${g.name}`))}SEEN[g.id+"e"]=1}
 function noteSet(g,list){const d=DATA[g.id],prev={},me=mine(g);d.set.forEach(x=>prev[x.id]=x.st);if(SEEN[g.id+"s"]){list.filter(x=>x.uid!==DB.uid&&prev[x.id]!==x.st).forEach(x=>{
@@ -210,16 +209,12 @@ A.exp=id=>{const g=cur(),e=DATA[g.id].exp.find(x=>x.id===id);if(!e)return;A.shee
 A.delExp=async id=>{const g=cur(),e=DATA[g.id].exp.find(x=>x.id===id);if(!e||e.uid!==DB.uid)return toast("Only the person who added this expense can delete it");try{await DB.delSub(g.id,"expenses",id);A.cl();toast("Deleted")}catch(e){toast("Couldn’t delete: "+(e.code||e.message))}};
 /* ----- settling up ----- */
 A.settle=(f,t,amt,sid)=>{const g=cur(),me=mine(g),to=g.members[t];
-if(me===f){const l=upiLink(g,t,amt,g.name);A.sheet("Pay "+esc(mn(g,t)),`<div class="mu">Amount</div><input id="sa" inputmode="decimal" value="${amt/100}">${to.upi?`${appBtns(f,t,sid)}<div class="mu" style="margin-top:6px">Pays ${esc(to.upi)}. After you pay, come back and tap “I’ve paid”.</div>`:`<div class="note" style="margin-top:10px">${esc(mn(g,t))} hasn’t added a UPI ID yet. Pay by cash, or ask them to add it in their profile.</div>`}<button class="btn w" onclick="A.paid('${f}','${t}','${sid}')">I’ve paid</button>`)}
+if(me===f){const l=upiLink(g,t,amt,g.name);A.sheet("Pay "+esc(mn(g,t)),`<div class="mu">Amount</div><input id="sa" inputmode="decimal" value="${amt/100}">${to.upi?`${appBtns(f,t)}<div class="mu" style="margin-top:6px">Pays ${esc(to.upi)}. After you pay, come back and tap “I’ve paid”.</div>`:`<div class="note" style="margin-top:10px">${esc(mn(g,t))} hasn’t added a UPI ID yet. Pay by cash, or ask them to add it in their profile.</div>`}<button class="btn w" onclick="A.paid('${f}','${t}','${sid}')">I’ve paid</button>`)}
 else{A.sheet(esc(mn(g,f))+" owes you",`<div class="mu">Amount</div><input id="sa" inputmode="decimal" value="${amt/100}">${sid?"":`<button class="btn p w" onclick="A.request('${f}','${t}')">Send payment request</button>`}<button class="btn w" onclick="A.received('${f}','${t}','${sid}')">Mark as received</button>`)}};
 const amtIn=()=>toP($("sa").value);
 A.upi=(f,t,i)=>{const g=cur(),a=amtIn();if(!(a>0))return toast("Enter an amount");const q=upiQ(g,t,a,g.name);if(!q)return;const app=UPI_APPS[i];
 if(!app){toast("Choose a UPI app…");location.href=IS_AND?"intent://pay?"+q+"#Intent;scheme=upi;end":"upi://pay?"+q;return}
 toast("Opening "+app.n+"…");location.href=appLink(app,q)};
-const loadQR=()=>window.qrcode?Promise.resolve():new Promise((res,rej)=>{const u=["https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js","https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"];let i=0;const nx=()=>{if(i>=u.length)return rej(new Error("qr"));const e=document.createElement("script");e.src=u[i++];e.onload=()=>window.qrcode?res():nx();e.onerror=nx;document.head.appendChild(e)};nx()});
-A.qr=async(f,t,sid)=>{const g=cur(),a=amtIn();if(!(a>0))return toast("Enter an amount");const q=upiQ(g,t,a,g.name);if(!q)return;
-A.sheet("Scan to pay",`<div style="text-align:center"><b>${esc(mn(g,t))}</b> · <b>${rs(a)}</b></div><div class="qrbox" id="qrb">Loading…</div><div class="mu" style="text-align:center">${esc(g.members[t].upi)}</div><div class="mu" style="text-align:center;margin-top:6px">Scan with any UPI app from another phone. On this phone, take a screenshot and choose “scan from gallery” in your UPI app.</div><input id="sa" type="hidden" value="${a/100}"><button class="btn p w" onclick="A.paid('${f}','${t}','${sid}')">I’ve paid</button><button class="btn w" onclick="A.settle('${f}','${t}',${a},'${sid}')">Back</button>`);
-try{await loadQR();const qr=qrcode(0,"M");qr.addData("upi://pay?"+q);qr.make();$("qrb").innerHTML=qr.createSvgTag(4,0)}catch(e){$("qrb").textContent="Couldn’t load the QR generator. Check your internet and try again."}};
 A.copyUpi=async t=>{const g=cur(),u=(g.members[t]||{}).upi;if(!u)return;try{await navigator.clipboard.writeText(u);toast("UPI ID copied")}catch(e){toast(u)}};
 A.paid=async(f,t,sid)=>{const g=cur(),a=amtIn();if(!(a>0))return toast("Enter an amount");try{if(sid)await DB.patchSub(g.id,"settlements",sid,{st:"paid",amt:a,up:Date.now(),uid:DB.uid});else await DB.setSub(g.id,"settlements",rid(14),{from:f,to:t,amt:a,st:g.members[t].uid?"paid":"confirmed",at:Date.now(),up:Date.now(),by:mine(g),uid:DB.uid});A.cl();toast("Marked as paid. "+mn(g,t)+" will confirm.")}catch(e){toast("Couldn’t save: "+(e.code||e.message))}};
 A.request=async(f,t)=>{const g=cur(),a=amtIn();if(!(a>0))return toast("Enter an amount");const id=rid(14);try{await DB.setSub(g.id,"settlements",id,{from:f,to:t,amt:a,st:"requested",at:Date.now(),up:Date.now(),by:mine(g),uid:DB.uid});A.cl();toast("Request sent");A.share(reqText(g,f,t,a))}catch(e){toast("Couldn’t send: "+(e.code||e.message))}};
@@ -245,7 +240,7 @@ if(!ME)return onboard(p.get("n")||"");start()})();
 const button = document.getElementById('greet');
 const message = document.getElementById('message');
 let clicks = 0;
- 
+
 if (button && message) {
   button.addEventListener('click', () => {
     clicks += 1;
@@ -253,6 +248,7 @@ if (button && message) {
     console.log('Button clicked', clicks);
   });
 }
- 
+
 </script>
 </body></html>
+ 
